@@ -8,7 +8,7 @@ STKEY uses the same settings as C4NDY STK (see `example-layout/layouts_STKEY.tom
 The `go install` is available.
 
 ```shellscript
-$ go install github.com/yamamo2shun1/Confiseur/cmd/confiseur@v0.14.0
+$ go install github.com/yamamo2shun1/Confiseur/cmd/confiseur@v0.15.0
 ```
 
 ## How to use

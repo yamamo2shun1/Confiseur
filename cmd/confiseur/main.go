@@ -10,7 +10,7 @@ import (
 	"github.com/sstallion/go-hid"
 )
 
-const VERSION = "v0.14.1"
+const VERSION = "v0.15.0"
 
 func main() {
 	checkFlag := flag.Bool("check", false, "Show information on C4NDY KeyVLM/STK or STKEY connected to PC/Mac.")
