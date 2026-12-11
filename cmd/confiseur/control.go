@@ -38,6 +38,12 @@ var maxRows = 5
 var maxColumns = 13
 var isStk = false
 
+// STKEY (https://github.com/yamamo2shun1/STKEY) uses the same keymap layout
+// and setting commands as C4NDY STK.
+func isStkProduct(productStr string) bool {
+	return strings.Contains(productStr, "C4NDY STK") || strings.Contains(productStr, "STKEY")
+}
+
 func getConnectedDeviceNum() int {
 	return connectedDeviceNum
 }
@@ -46,7 +52,7 @@ func getSettingPaths() []string {
 	var path []string
 
 	err := hid.Enumerate(hid.VendorIDAny, hid.ProductIDAny, func(info *hid.DeviceInfo) error {
-		if strings.Contains(info.ProductStr, "C4NDY") && info.Usage == 1 {
+		if (strings.Contains(info.ProductStr, "C4NDY") || strings.Contains(info.ProductStr, "STKEY")) && info.Usage == 1 {
 			path = append(path, info.Path)
 		}
 		//fmt.Printf("ProductStr: %s/Usage: %d\n", info.ProductStr, info.Usage)
@@ -87,7 +93,7 @@ func checkHid() {
 		}
 		fmt.Printf("Product String: %s\n", s)
 
-		if strings.Contains(s, "C4NDY STK") {
+		if isStkProduct(s) {
 			maxRows = 4
 			maxColumns = 10
 		}
@@ -124,7 +130,7 @@ func checkKeyboardType(index int) {
 		maxRows = 5
 		maxColumns = 13
 	}
-	if strings.Contains(s, "C4NDY STK") {
+	if isStkProduct(s) {
 		isStk = true
 		maxRows = 4
 		maxColumns = 10
@@ -494,7 +500,7 @@ func factoryReset(index int) {
 	if _, err := hidDevices[index].Read(remapRows); err != nil {
 		log.Fatal(err)
 	}
-	if remapRows[1] == 0xF8 {
+	if remapRows[1] == 0xF9 {
 		fmt.Println("Finish.")
 	}
 }

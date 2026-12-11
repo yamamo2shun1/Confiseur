@@ -1,7 +1,8 @@
 # C4NDY Confiseur
 
 ## Description
-Command line tool to change the keyboard settings of "[C4NDY KeyVLM and STK](https://github.com/yamamo2shun1/C4NDY)".
+Command line tool to change the keyboard settings of "[C4NDY KeyVLM and STK](https://github.com/yamamo2shun1/C4NDY)" and "[STKEY](https://github.com/yamamo2shun1/STKEY)".  
+STKEY uses the same settings as C4NDY STK (see `example-layout/layouts_STKEY.toml`).
 
 ## Installation
 The `go install` is available.
@@ -16,7 +17,7 @@ $ go install github.com/yamamo2shun1/Confiseur/cmd/confiseur@v0.14.0
         Show the version of the tool installed.
         ex) confiseur -version
 -check
-        Show information on C4NDY KeyVLM/STK connected to PC/Mac.
+        Show information on C4NDY KeyVLM/STK or STKEY connected to PC/Mac.
         ex) confiseur -check
 -list
         Show connected device name list.
@@ -33,6 +34,7 @@ $ go install github.com/yamamo2shun1/Confiseur/cmd/confiseur@v0.14.0
         Apply the keyboard settings from specified toml file.
         ex) confiseur -remap examples/layout_STK.toml
             confiseur -remap examples/layout_KeyVLM.toml -id 0
+            confiseur -remap example-layout/layouts_STKEY.toml
 -save
         Save the keymap written by "remap" to the memory area.
         ex) confiseur -save
