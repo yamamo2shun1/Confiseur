@@ -13,7 +13,7 @@ import (
 const VERSION = "v0.14.1"
 
 func main() {
-	checkFlag := flag.Bool("check", false, "Show information on C4NDY KeyVLM/STK connected to PC/Mac.")
+	checkFlag := flag.Bool("check", false, "Show information on C4NDY KeyVLM/STK or STKEY connected to PC/Mac.")
 	listFlag := flag.Bool("list", false, "Show connected device list.")
 	id := flag.Int("id", 0, "Select connected device ID.")
 	loadFlag := flag.Bool("load", false, "Show the current key names of the keyboard.")
@@ -121,7 +121,7 @@ func main() {
 		time.Sleep(
 			100 * time.Millisecond)
 	} else {
-		fmt.Println("::WARNING:: C4NDY KeyVLM/STK is not found.")
+		fmt.Println("::WARNING:: C4NDY KeyVLM/STK or STKEY is not found.")
 	}
 
 	if *verFlag {
